@@ -101,8 +101,8 @@
 
 /* Deep nested active states should still be prominent */
 .state-item.active-ancestor .state-item.active-ancestor .state-item.active {
-  background: var(--sl-color-blue, #8b5cf6);
-  border-color: var(--sl-color-blue, #8b5cf6);
+  background: var(--sl-color-blue, #15130f);
+  border-color: var(--sl-color-blue, #15130f);
   color: white;
   border-width: 2px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
@@ -125,7 +125,7 @@
 .state-badge {
   font-size: 11px;
   background: #f3f4f6;
-  color: var(--sl-color-blue, #8b5cf6);
+  color: var(--sl-color-blue, #15130f);
   padding: 2px 6px;
   border-radius: 3px;
   margin-left: 8px;
@@ -135,8 +135,8 @@
 
 .state-content.active .state-badge {
   background: white;
-  color: var(--sl-color-blue, #8b5cf6);
-  border-color: var(--sl-color-blue, #8b5cf6);
+  color: var(--sl-color-blue, #15130f);
+  border-color: var(--sl-color-blue, #15130f);
 }
 
 /* Transitions listed vertically */
