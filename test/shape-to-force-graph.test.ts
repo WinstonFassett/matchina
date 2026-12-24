@@ -148,14 +148,14 @@ describe("buildForceGraphData", () => {
     expect(onNode?.fullKey).toBe("On");
     expect(onNode?.isInitial).toBe(true);
     expect(onNode?.val).toBe(15);
-    expect(onNode?.color).toBe("#60a5fa");
+    expect(onNode?.color).toBe("#8fb9d6");
 
     expect(offNode).toBeDefined();
     expect(offNode?.name).toBe("Off");
     expect(offNode?.fullKey).toBe("Off");
     expect(offNode?.isInitial).toBe(false);
     expect(offNode?.val).toBe(10);
-    expect(offNode?.color).toBe("#8b5cf6");
+    expect(offNode?.color).toBe("#918d84");
 
     // Check links
     expect(result.links).toEqual(

@@ -60,7 +60,7 @@ export function buildForceGraphData(
       fullKey: stateNode.fullKey, // For state matching later
       isInitial: fullKey === shape.initialKey,
       val: fullKey === shape.initialKey ? 15 : 10, // Initial slightly larger
-      color: fullKey === shape.initialKey ? "#60a5fa" : "#8b5cf6",
+      color: fullKey === shape.initialKey ? "#8fb9d6" : "#918d84",
       level,
       group: parentKey || undefined,
       isGroup: showHierarchy && hasChildren,
@@ -147,7 +147,7 @@ function buildForceGraphNode(
     id: stateNode.fullKey,
     name: stateNode.key, // Display just leaf name
     val: isInitial ? 15 : 10, // Initial slightly larger
-    color: isInitial ? "#60a5fa" : "#8b5cf6",
+    color: isInitial ? "#8fb9d6" : "#918d84",
     fullKey: stateNode.fullKey, // For state matching later
     isInitial,
   };

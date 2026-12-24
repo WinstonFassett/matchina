@@ -250,18 +250,18 @@ g[class*="state"].state-highlight path:not([class*="active"]) {
   stroke-width: 2px !important;
 }
 
-/* Flowchart active node - match state chart purple background */
+/* Flowchart active node - match the state chart accent */
 html[data-theme="dark"] .node.active path,
 html[data-theme="dark"] .node.active path[style] {
-  fill: rgb(147, 112, 219) !important;
-  stroke: #a78bfa !important;
+  fill: #8fb9d6 !important;
+  stroke: #8fb9d6 !important;
   stroke-width: 2px !important;
 }
 
-/* Light mode: purple fill to match state chart */
+/* Light mode: ink fill to match state chart */
 html:not([data-theme="dark"]) .node.active path {
-  fill: rgb(147, 112, 219) !important;
-  stroke: rgb(147, 112, 219) !important;
+  fill: #15130f !important;
+  stroke: #15130f !important;
 }
 
 /* Dark mode: active node text should be dark */
@@ -278,23 +278,23 @@ html:not([data-theme="dark"]) .node.active p {
   color: #ffffff !important;
 }
 
-/* Dark mode: active node shapes should have purple background to match state chart */
+/* Dark mode: active node shapes should have the accent background to match state chart */
 html[data-theme="dark"] .node.active rect,
 html[data-theme="dark"] .node.active circle,
 html[data-theme="dark"] .node.active ellipse,
 html[data-theme="dark"] .node.active polygon {
-  fill: rgb(147, 112, 219) !important;
-  stroke: #a78bfa !important;
+  fill: #8fb9d6 !important;
+  stroke: #8fb9d6 !important;
   stroke-width: 2px !important;
 }
 
-/* Light mode: active node shapes should have purple background */
+/* Light mode: active node shapes should have an ink background */
 html:not([data-theme="dark"]) .node.active rect,
 html:not([data-theme="dark"]) .node.active circle,
 html:not([data-theme="dark"]) .node.active ellipse,
 html:not([data-theme="dark"]) .node.active polygon {
-  fill: rgb(147, 112, 219) !important;
-  stroke: rgb(147, 112, 219) !important;
+  fill: #15130f !important;
+  stroke: #15130f !important;
 }
 
 /* ReactFlow V1 & V2 Dark Theme Controls Fix */

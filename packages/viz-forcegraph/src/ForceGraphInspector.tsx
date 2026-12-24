@@ -269,7 +269,7 @@ export default function ForceGraphInspector({
               fillColor = getCssVar(ref, "--accent", "#f59e0b"); // Orange for groups
             } else {
               fillColor =
-                node.color || getCssVar(ref, "--forcegraph-node-bg", "#8b5cf6");
+                node.color || getCssVar(ref, "--forcegraph-node-bg", "#918d84");
             }
 
             ctx.fillStyle = fillColor;
