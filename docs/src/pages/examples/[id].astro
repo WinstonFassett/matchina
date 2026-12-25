@@ -100,6 +100,7 @@ function getLang(filename: string): string {
     </aside>
 
     <div class="ex-main">
+      <h2 class="ex-mobile-title">{example.title}</h2>
       {/* No-JS progressive tabs: radios drive panel visibility via :has(input:checked) */}
       <input type="radio" name="ex-tabs" id="ex-tab-preview" class="ex-radio" checked />
       <input type="radio" name="ex-tabs" id="ex-tab-code" class="ex-radio" />
@@ -138,7 +139,29 @@ function getLang(filename: string): string {
 
 <style is:global>
   body:has(.ex-shell) [data-page-title],
+  body:has(.ex-shell) .page-title-block,
   body:has(.ex-shell) h1#_top { display: none !important; }
+
+  /* The page h1 is hidden here (the sidebar names the example). Below 1024px the
+   * sidebar is off-canvas, so show the title in the main column instead. */
+  .ex-main .ex-mobile-title { display: none; }
+  @media (max-width: 1023px) {
+    .ex-main .ex-mobile-title {
+      display: block;
+      margin: 1rem 0 0;
+      padding: 0 1.5rem;
+      border: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: var(--foreground);
+    }
+  }
+  @media (max-width: 639px) {
+    .ex-main .ex-mobile-title { padding: 0 0.75rem; }
+  }
 
   body:has(.ex-shell) .sl-container { max-width: none !important; padding: 0 !important; margin: 0 !important; }
   body:has(.ex-shell) .content-panel { padding: 0 !important; border: 0 !important; }

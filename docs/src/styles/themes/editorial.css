@@ -43,8 +43,23 @@
   --accent-ink: #15130f;
   --accent-soft: rgba(143, 185, 214, 0.35);
 
-  /* Text third tier — dimmer than muted-foreground */
-  --text-mute: #a09b91;
+  /* Text third tier — dimmer than muted-foreground, still >= 4.5:1 on bg and card */
+  --text-mute: #716d64;
+
+  /* Accent used AS TEXT (links, active labels). The pale --accent is a fill:
+   * on cream it is only 1.9:1, so light mode uses a deeper step of the same hue. */
+  --accent-text: #1d6a8f;
+
+  /* Callouts: flat tinted panels, 1px border, no side bar. */
+  --callout-note-bg: #e4eef4;
+  --callout-note-border: #b9d1e0;
+  --callout-note-title: #1d6a8f;
+  --callout-warn-bg: #f5ead2;
+  --callout-warn-border: #e0cf9f;
+  --callout-warn-title: #8a4b00;
+  --callout-danger-bg: #f6e4e1;
+  --callout-danger-border: #e3c1bc;
+  --callout-danger-title: #8a3a3a;
 
   /* Code block background */
   --code: #faf9f6;
@@ -99,8 +114,20 @@
   --accent-ink: #15130f;
   --accent-soft: rgba(143, 185, 214, 0.14);
 
-  --text-mute: #56565c;
+  --text-mute: #82828a;
   --code: #1a1a1c;
+
+  --accent-text: #8fb9d6;
+
+  --callout-note-bg: #15222b;
+  --callout-note-border: #2a4251;
+  --callout-note-title: #8fb9d6;
+  --callout-warn-bg: #2a2415;
+  --callout-warn-border: #4a3f21;
+  --callout-warn-title: #e6b86a;
+  --callout-danger-bg: #2b1f20;
+  --callout-danger-border: #4f3335;
+  --callout-danger-title: #e8a0a0;
 
   --radius: 0.125rem;
 }

@@ -21,8 +21,37 @@
   --sl-color-black: var(--background);
 
   --sl-color-text: var(--foreground);
-  --sl-color-text-accent: var(--accent);
+  /* Accent as text/links: deeper step in light mode (--accent is a pale fill). */
+  --sl-color-text-accent: var(--accent-text, var(--accent));
   --sl-color-text-invert: var(--primary-foreground);
+  --sl-color-bg-accent: var(--accent);
+
+  /* Starlight's stock indigo/purple/orange palettes, remapped to the theme.
+   * One accent: blue and purple both resolve to it. low = panel tint,
+   * base = border/fill, high = text on the tint. */
+  --sl-color-accent-low: var(--callout-note-bg, color-mix(in srgb, var(--accent) 16%, var(--background)));
+  --sl-color-accent: var(--accent);
+  --sl-color-accent-high: var(--accent-text, var(--accent));
+  --sl-color-blue-low: var(--sl-color-accent-low);
+  --sl-color-blue: var(--callout-note-border, var(--accent));
+  --sl-color-blue-high: var(--callout-note-title, var(--accent-text, var(--accent)));
+  --sl-color-purple-low: var(--sl-color-blue-low);
+  --sl-color-purple: var(--sl-color-blue);
+  --sl-color-purple-high: var(--sl-color-blue-high);
+  --sl-color-orange-low: var(--callout-warn-bg, color-mix(in srgb, var(--warn) 14%, var(--background)));
+  --sl-color-orange: var(--callout-warn-border, var(--warn));
+  --sl-color-orange-high: var(--callout-warn-title, var(--warn));
+  --sl-color-red-low: var(--callout-danger-bg, color-mix(in srgb, var(--destructive) 14%, var(--background)));
+  --sl-color-red: var(--callout-danger-border, var(--destructive));
+  --sl-color-red-high: var(--callout-danger-title, var(--destructive));
+  --sl-color-green-low: color-mix(in srgb, var(--success) 14%, var(--background));
+  --sl-color-green: color-mix(in srgb, var(--success) 40%, var(--background));
+  --sl-color-green-high: var(--success);
+
+  /* Editorial is flat: hierarchy is 1px rules, not drop shadows. */
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
+  --sl-shadow-lg: none;
   --sl-color-gray-1: var(--foreground);
   --sl-color-gray-2: var(--muted-foreground);
   --sl-color-gray-3: var(--text-mute);
@@ -38,6 +67,58 @@
   --sl-nav-height: 44px;
   --sl-sidebar-width: 240px;
 }
+
+/* ---------- Asides (callouts) ----------
+ * Flat panel: tinted fill + 1px border, no thick side bar. The type is told
+ * apart by its icon and title, not by a loud color. Text stays on --foreground
+ * so it reads at >= 4.5:1 in light and dark. */
+
+.starlight-aside {
+  padding: 14px 16px;
+  border: 1px solid var(--sl-color-asides-border);
+  border-radius: 0;
+  color: var(--foreground);
+  box-shadow: none;
+}
+.starlight-aside--note,
+.starlight-aside--tip {
+  --sl-color-asides-border: var(--callout-note-border, var(--accent));
+  --sl-color-asides-text-accent: var(--callout-note-title, var(--accent-text, var(--accent)));
+  background-color: var(--callout-note-bg, var(--sl-color-accent-low));
+}
+.starlight-aside--caution {
+  --sl-color-asides-border: var(--callout-warn-border, var(--warn));
+  --sl-color-asides-text-accent: var(--callout-warn-title, var(--warn));
+  background-color: var(--callout-warn-bg, var(--sl-color-orange-low));
+}
+.starlight-aside--danger {
+  --sl-color-asides-border: var(--callout-danger-border, var(--destructive));
+  --sl-color-asides-text-accent: var(--callout-danger-title, var(--destructive));
+  background-color: var(--callout-danger-bg, var(--sl-color-red-low));
+}
+.starlight-aside__title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.starlight-aside__icon { font-size: 1.2em; }
+.starlight-aside__content,
+.starlight-aside__content p { color: var(--foreground); }
+
+/* ---------- Cards and pagination: flat, square, 1px rule ---------- */
+
+.sl-link-card,
+.pagination-links a,
+.card {
+  border-radius: 0;
+  box-shadow: none;
+}
+.sl-link-card { border: 1px solid var(--sl-color-hairline); }
+.sl-link-card:hover,
+.pagination-links a:hover { border-color: var(--sl-color-text-accent); }
+.pagination-links a { border: 1px solid var(--sl-color-hairline); }
 
 /* ---------- Global ---------- */
 
@@ -327,6 +408,9 @@ a.action.secondary {
   padding: 14px 20px !important;
   background: transparent !important;
 }
+/* Untitled terminal frames (install commands) would otherwise show an empty
+ * titlebar with window dots; Editorial has no window chrome. */
+.expressive-code .frame.is-terminal:not(.has-title) .header { display: none; }
 .expressive-code .frame .title {
   font-family: var(--font-mono);
   font-size: 10px;
@@ -443,7 +527,7 @@ a.action.secondary {
 
 .lifetree tbody td:first-child a {
   text-decoration: none;
-  color: var(--accent);
+  color: var(--sl-color-text-accent);
 }
 .lifetree tbody td:first-child a:hover {
   text-decoration: underline;
@@ -476,7 +560,7 @@ a.action.secondary {
   font-weight: 400;
 }
 .lifetree .halt-mark {
-  color: var(--accent);
+  color: var(--sl-color-text-accent);
   font-weight: 600;
   margin-left: 2px;
   font-family: var(--font-mono);
@@ -602,7 +686,7 @@ a.action.secondary {
   color: var(--sl-color-gray-3);
   margin: 8px 0 1.75rem;
 }
-.lifecycle-legend .halt-mark { color: var(--accent); font-weight: 600; margin-right: 4px; font-family: var(--font-mono); }
+.lifecycle-legend .halt-mark { color: var(--sl-color-text-accent); font-weight: 600; margin-right: 4px; font-family: var(--font-mono); }
 
 /* TwoSlash hover popups: EC renders all popups in static HTML; JS hides them.
  * Without JS (or pre-hydration) they all render at once and overlap the code. */
