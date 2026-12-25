@@ -261,7 +261,7 @@ export default defineConfig({
               --sl-color-text:#15130f;
               --sl-color-hairline:#e3e0d8;
               --sl-color-accent:var(--accent);
-              --sl-color-text-accent:var(--accent);
+              --sl-color-text-accent:var(--accent-text, var(--accent));
             }
             [data-theme$="dark"]{
               --sl-color-bg:#0e0e0f;
@@ -270,7 +270,7 @@ export default defineConfig({
               --sl-color-text:#ececec;
               --sl-color-hairline:#262628;
               --sl-color-accent:var(--accent);
-              --sl-color-text-accent:var(--accent);
+              --sl-color-text-accent:var(--accent-text, var(--accent));
             }
           `,
         },

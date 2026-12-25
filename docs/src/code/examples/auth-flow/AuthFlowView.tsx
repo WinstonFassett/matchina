@@ -179,7 +179,6 @@ export const AuthFlowView = ({ machine }: { machine: AuthMachine }) => {
       {currentState.match({
         LoggedOut: () => (
           <div className="text-center">
-            <p className="text-2xl mb-1">👋</p>
             <h2 className="text-xl font-semibold mb-6">Welcome</h2>
             <div className="space-y-2">
               <button onClick={() => machine.showLogin()} className="btn btn-primary w-full">Log In</button>
